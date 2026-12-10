@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ដូងស្រស់ធម្មជាតិ - បញ្ជាទិញតាមអនឡាញ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+       
+
+    <header>
+        <div class="container header-content">
+          <div class="logo">
+    <img src="ccnt.jpg" alt="Logo ដូងស្រស់" class="logo-img">
+    <div>
+        <h1>ដូងស្រស់ធម្មជាតិ</h1>
+        <p>ស្រស់ៗពីចម្ការ ផ្អែមត្រជាក់ចិត្ត ដឹកជញ្ជូនរហ័ស</p>
+    </div>
+
+</div>
+            <nav>
+                <button class="nav-btn active" id="btn-tab-order" onclick="switchTab('order-section', this)">🛒 បញ្ជាទិញ (<span id="nav-cart-count">0</span>)</button>
+                <button class="nav-btn" id="btn-tab-history" onclick="switchTab('history-section', this)">📋 ប្រវត្តិបញ្ជាទិញ (<span id="order-count">0</span>)</button>
+                <button class="nav-btn admin-nav-btn" id="btn-tab-admin" onclick="handleAdminNavClick()">🔒 អ្នកគ្រប់គ្រង</button>
+                <button class="nav-btn admin-nav-btn hidden" id="btn-tab-admin">🔒 ផ្ទាំងគ្រប់គ្រង (Admin)</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ផ្នែកទី ១: ទម្រង់បញ្ជាទិញ និងកន្ត្រក (សម្រាប់អតិថិជន) -->
+        <section id="order-section" class="tab-content active">
+            <div class="grid-layout">
+                <!-- ផ្នែកខាងឆ្វេង: ជ្រើសរើសផលិតផលបញ្ចូលកន្ត្រក និងព័ត៌មានដឹកជញ្ជូន -->
+                <div class="form-column">
+                    <!-- ១. ជ្រើសរើសប្រភេទដូង និងចុច Add ចូលកន្ត្រក -->
+                    <div class="card">
+                        <h2>១. ជ្រើសរើសប្រភេទដូងដាក់ចូលកន្ត្រក</h2>
+                        <div class="coconut-grid" id="coconut-types">
+                            <!-- ផលិតផលដូងនឹងបង្ហាញតាមរយៈ JavaScript -->
+                        </div>
+
+                        <div class="add-to-cart-bar">
+                            <div class="quantity-box">
+                                <label for="quantity">ចំនួនសម្រាប់មុខនេះ (ផ្លែ)៖</label>
+                                <div class="qty-controls">
+                                    <button type="button" onclick="changeQty(-1)">-</button>
+                                    <input type="number" id="quantity" value="1" min="1" max="100" readonly>
+                                    <button type="button" onclick="changeQty(1)">+</button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-add-cart" onclick="addSelectedCoconutToCart()">
+                                ➕ ដាក់ចូលកន្ត្រក (Add to Cart)
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="coconut-order-form">
+                        <!-- ២. របៀបចិត -->
+                        <div class="card">
+                            <h2>២. ជ្រើសរើសរបៀបចិត</h2>
+                            <div class="radio-list">
+                                <label class="radio-item">
+                                    <input type="radio" name="peelStyle" value="ចិតសំបកបៃតងស្អាត (រាងដូចពេជ្រ)" checked>
+                                    <span>🔪 <strong>ចិតសំបកបៃតងស្អាត</strong> (ងាយស្រួលកាន់ និងទុកក្នុងទូទឹកកក)</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="peelStyle" value="ចិតសល់តែសាច់មូល (ដាក់ប្រអប់)">
+                                    <span>⚪ <strong>ចិតសល់តែសាច់មូល</strong> (អាចញ៉ាំទាំងទឹក និងសាច់បានភ្លាមៗ)</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="peelStyle" value="មិនបាច់ចិត (ទុកទាំងមូល)">
+                                    <span>🥥 <strong>មិនបាច់ចិត</strong> (រក្សាទុកបានយូរថ្ងៃ)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- ៣. លេខទូរស័ព្ទ និងទីតាំងរបស់អតិថិជន -->
+                        <div class="card">
+                            <h2>៣. លេខទូរស័ព្ទ និងទីតាំងដឹកជញ្ជូន</h2>
+
+                            <div class="form-group">
+                                <label for="phone">លេខទូរស័ព្ទទំនាក់ទំនង *</label>
+                                <input type="tel" id="phone" placeholder="ឧ. 012 345 678" required>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="location-label-row">
+                                    <label for="customerLocation">ទីតាំងរបស់អតិថិជន (អាសយដ្ឋាន ឬ Link Google Maps) *</label>
+                                    <button type="button" class="btn-gps" onclick="getCurrentLocation()">📍 យកទីតាំងបច្ចុប្បន្ន</button>
+                                </div>
+                                <textarea id="customerLocation" rows="2" placeholder="បញ្ចូលទីតាំងរបស់អ្នក ឬដាក់ Link Google Maps / កូអរដោនេទីតាំង..." oninput="updateMapPreviewFromInput()" required></textarea>
+                                <small id="gps-status" class="gps-hint">អ្នកអាចវាយឈ្មោះទីតាំង ចម្លង Link ផែនទីដាក់ចូល ឬចុច «យកទីតាំងបច្ចុប្បន្ន»។</small>
+
+                                <!-- ប្រអប់បង្ហាញរូបផែនទី (Map Preview) -->
+                                <div id="map-preview-box" class="map-preview-box hidden">
+                                    <div class="map-preview-header">
+                                        <span>🗺️ រូបផែនទីទីតាំងរបស់អ្នក</span>
+                                        <a id="map-external-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-map-link">បើក Google Maps ពេញ</a>
+                                    </div>
+                                    <iframe
+                                        id="map-preview-frame"
+                                        class="map-preview-iframe"
+                                        loading="lazy"
+                                        referrerpolicy="no-referrer-when-downgrade"
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ៤. ការទូទាត់ប្រាក់ -->
+                        <div class="card">
+                            <h2>៤. វិធីសាស្ត្រទូទាត់ប្រាក់</h2>
+                            <div class="payment-options">
+                                <label class="pay-card selected">
+                                    <input type="radio" name="paymentMethod" value="បង់ប្រាក់ពេលទទួលទំនិញ (COD)" checked>
+                                    <span>💵 បង់ប្រាក់ពេលទទួលទំនិញ (COD)</span>
+                                </label>
+                                <label class="pay-card">
+                                    <input type="radio" name="paymentMethod" value="ABA KHQR">
+                                    <span>📱 ស្កេន  KHQR</span>
+                                </label>
+                                <label class="pay-card">
+                                    <input type="radio" name="paymentMethod" value="Wing Bank">
+                                    <span>💸 វេរតាម វីង (Wing)</span>
+                                         </label>
+                                      </div>
+ 
+                                      <div id="qr-preview" class="qr-box hidden">
+                                         <p>សូមស្កេន QR ខាងក្រោមដើម្បីទូទាត់ប្រាក់ (ឈ្មោះគណនី៖ <strong>Pheng sokhun</strong>)</p>
+                                        <img src="qr.jpg" alt="QR Code" class="qr-image">
+                                     <small>* ប្រព័ន្ធនឹងផ្ទៀងផ្ទាត់ដោយស្វ័យប្រវត្តិបន្ទាប់ពីអ្នកចុចបញ្ជាទិញ</small>
+                                     </div>
+                                        </div>
+                                      </div>
+                                     </form>
+                                     </div>
+ 
+                <!-- ផ្នែកខាងស្តាំ: កន្ត្រកទំនិញ និងសង្ខេបការបញ្ជាទិញ -->
+                <div class="summary-column">
+                    <div class="card sticky-summary">
+                        <div class="cart-title-row">
+                            <h2>🧺 កន្ត្រករបស់អ្នក (<span id="cart-items-badge">0</span>)</h2>
+                            <button type="button" class="btn-clear-cart" onclick="clearCart()">សម្អាត</button>
+                        </div>
+
+                        <div id="cart-items-list" class="cart-items-list">
+                            <!-- ទំនិញក្នុងកន្ត្រកនឹងបង្ហាញនៅទីនេះ -->
+                        </div>
+
+                        <hr>
+                        <div class="summary-row">
+                            <span>កន្លែងទិញ៖</span>
+                            <strong id="sum-store">ហាងដូងស្រស់ធម្មជាតិ</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>របៀបចិត៖</span>
+                            <span id="sum-peel">ចិតសំបកបៃតងស្អាត</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>ចំនួនផ្លែសរុប៖</span>
+                            <strong id="sum-qty">0 ផ្លែ</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>ថ្លៃដឹកជញ្ជូន៖</span>
+                            <span id="sum-delivery">3,000 ៛ <small>(ឥតគិតថ្លៃបើសរុបចាប់ពី 5 ផ្លែ)</small></span>
+                        </div>
+                        <hr>
+                        <div class="summary-row total">
+                            <span>សរុបត្រូវបង់៖</span>
+                            <strong id="sum-total">0 ៛</strong>
+                        </div>
+
+                        <button type="submit" form="coconut-order-form" class="btn-submit">✅ បញ្ជាក់ការបញ្ជាទិញ</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ផ្នែកទី ២: ប្រវត្តិការបញ្ជាទិញ (សម្រាប់អតិថិជន) -->
+        <section id="history-section" class="tab-content">
+            <div class="card">
+                <div class="history-header">
+                    <h2>📋 ប្រវត្តិ និងស្ថានភាពការបញ្ជាទិញរបស់អ្នក</h2>
+                </div>
+                <div id="order-history-list" class="history-list"></div>
+            </div>
+        </section>
+
+        <!-- ផ្នែកទី ៣: ផ្ទាំងគ្រប់គ្រងសម្រាប់អ្នកលក់ (ADMIN DASHBOARD) -->
+        <section id="admin-section" class="tab-content">
+            <div class="admin-banner">
+                <div>
+                    <h2>🛡️ ផ្ទាំងគ្រប់គ្រងការបញ្ជាទិញ និងផលិតផល (Admin)</h2>
+                    <p>បន្ថែមប្រភេទដូង ដាក់រូបភាព គ្រប់គ្រងផលិតផល និងតាមដានការកុម្ម៉ង់</p>
+                </div>
+                <button class="btn-logout" onclick="logoutAdmin()">🚪 ចាកចេញ (Logout)</button>
+            </div>
+
+            <!-- ស្ថិតិសង្ខេប -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">ការកុម្ម៉ង់សរុប</span>
+                    <strong class="stat-value" id="admin-total-orders">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">កំពុងដំណើរការ</span>
+                    <strong class="stat-value text-orange" id="admin-pending-orders">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">ប្រគល់ជូនរួចរាល់</span>
+                    <strong class="stat-value text-green" id="admin-completed-orders">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">ចំណូលសរុប (ប៉ាន់ស្មាន)</span>
+                    <strong class="stat-value text-blue" id="admin-total-revenue">0 ៛</strong>
+                </div>
+            </div>
+
+            <!-- ការកំណត់ Telegram Bot ផ្ញើវិក្កយបត្រ -->
+            <div class="card">
+                <h2>📲 កំណត់ Telegram Bot សម្រាប់ផ្ញើវិក្កយបត្រស្វ័យប្រវត្តិ</h2>
+                <form id="telegram-config-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tgBotToken">Telegram Bot Token</label>
+                            <input type="text" id="tgBotToken" placeholder="ឧ. 123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ">
+                        </div>
+                        <div class="form-group">
+                            <label for="tgChatId">Telegram Chat ID (Group ឬ Account របស់អ្នក)</label>
+                            <input type="text" id="tgChatId" placeholder="ឧ. -1001234567890 ឬ 987654321">
+                        </div>
+                    </div>
+                    <div class="tg-actions">
+                        <button type="submit" class="btn-save-tg">💾 រក្សាទុក Telegram Bot</button>
+                        <button type="button" class="btn-test-tg" onclick="sendTestTelegramMessage()">🧪 សាកល្បងផ្ញើសារតេស្ត</button>
+                        <span id="tg-status-msg" class="tg-status"></span>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ផ្នែកបន្ថែមផលិតផលដូង និងរូបភាព -->
+            <div class="card">
+                <h2>➕ បន្ថែមប្រភេទដូងថ្មី និងរូបភាព</h2>
+                <form id="add-product-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prodName">ឈ្មោះប្រភេទដូង *</label>
+                            <input type="text" id="prodName" placeholder="ឧ. ដូងក្រអូបកោះកុង" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prodPrice">តម្លៃក្នុងមួយផ្លែ (រៀល) *</label>
+                            <input type="number" id="prodPrice" placeholder="ឧ. 4500" min="500" step="100" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodDesc">ការពិពណ៌នាខ្លី *</label>
+                        <input type="text" id="prodDesc" placeholder="ឧ. ទឹកផ្អែមឈ្ងុយ សាច់ក្រាស់ឆ្ងាញ់" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prodImageFile">ជ្រើសរើសរូបភាពពីម៉ាស៊ីន (JPG, PNG, WEBP)</label>
+                            <input type="file" id="prodImageFile" accept="image/*" onchange="handleImageFileSelect(event)">
+                        </div>
+                        <div class="form-group">
+                            <label for="prodImageUrl">ឬ ដាក់តំណភ្ជាប់រូបភាព (Image URL)</label>
+                            <input type="url" id="prodImageUrl" placeholder="https://example.com/coconut.jpg" oninput="handleImageUrlInput(event)">
+                        </div>
+                    </div>
+
+                    <!-- មើលរូបភាពជាមុន (Preview) -->
+                    <div class="image-preview-box">
+                        <span class="preview-label">មើលរូបភាពជាមុន៖</span>
+                        <div id="image-preview-container" class="preview-frame">
+                            <span class="preview-emoji">🥥</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">💾 រក្សាទុកផលិតផលដូងថ្មី</button>
+                </form>
+
+                <!-- បញ្ជីផលិតផលដូងដែលមានស្រាប់ -->
+                <div class="product-manage-section">
+                    <div class="history-header">
+                        <h3>🥥 ផលិតផលដូងដែលកំពុងដាក់លក់ (<span id="admin-prod-count">0</span>)</h3>
+                        <button type="button" class="btn-reset-prod" onclick="resetDefaultProducts()">🔄 ត្រឡប់ទៅផលិតផលដើម</button>
+                    </div>
+                    <div id="admin-product-list" class="admin-product-grid"></div>
+                </div>
+            </div>
+
+            <!-- បញ្ជីការកុម្ម៉ង់សម្រាប់ Admin -->
+            <div class="card">
+                <div class="history-header">
+                    <h2>📦 បញ្ជីការបញ្ជាទិញទាំងអស់ពីអតិថិជន</h2>
+                    <button class="btn-clear" onclick="clearAllOrdersAdmin()">🗑️ លុបទិន្នន័យទាំងអស់</button>
+                </div>
+                <div id="admin-order-list" class="history-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ប្រអប់ Login សម្រាប់ Admin -->
+    <div id="admin-login-modal" class="modal hidden">
+        <div class="modal-content login-box">
+            <div class="success-icon">🔐</div>
+            <h2>ចូលគណនីអ្នកគ្រប់គ្រង (Admin)</h2>
+            <p class="login-desc">សូមបញ្ចូលឈ្មោះអ្នកប្រើប្រាស់ និងលេខសម្ងាត់ដើម្បីគ្រប់គ្រងហាង</p>
+            <form id="admin-login-form">
+                <div class="form-group text-left">
+                    <label for="adminUser">ឈ្មោះអ្នកគ្រប់គ្រង (Username)</label>
+                    <input type="text" id="adminUser" value="admin" required>
+                </div>
+                <div class="form-group text-left">
+                    <label for="adminPass">ពាក្យសម្ងាត់ (Password / PIN)</label>
+                    <input type="password" id="adminPass" placeholder="បញ្ចូលលេខកូដ (សាកល្បង៖ 1234)" required>
+                </div>
+                <p id="login-error" class="error-text hidden">❌ ឈ្មោះអ្នកប្រើ ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ!</p>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeLoginModal()">បោះបង់</button>
+                    <button type="submit" class="btn-submit" style="margin-top:0;">ចូលប្រើប្រាស់</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ប្រអប់ជូនដំណឹងបញ្ជាទិញជោគជ័យ (Modal) -->
+    <div id="success-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="success-icon">🎉</div>
+            <h2>ការបញ្ជាទិញទទួលបានជោគជ័យ!</h2>
+            <p>លេខកូដវិក្កយបត្រ៖ <strong id="modal-order-id"></strong></p>
+            <p>ក្រុមការងារកំពុងរៀបចំចិតដូងស្រស់ៗជូនលោកអ្នក ហើយនឹងដឹកជញ្ជូនដល់ទីតាំងក្នុងពេលឆាប់ៗនេះ។</p>
+            <button onclick="closeModalAndViewHistory()" class="btn-submit">តាមដានការបញ្ជាទិញ</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
